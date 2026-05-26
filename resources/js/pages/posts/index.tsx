@@ -53,7 +53,9 @@ export default function PostsIndex({ posts }: Props) {
                                         </p>
                                     </div>
                                     <Button variant="ghost" asChild>
-                                        <Link href={`/posts/${post.id}`}>View</Link>
+                                        <Link href={`/posts/${post.id}`}>
+                                            View
+                                        </Link>
                                     </Button>
                                 </div>
                                 <p className="mt-3 text-sm text-muted-foreground">

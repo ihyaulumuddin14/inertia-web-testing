@@ -54,7 +54,7 @@ export default function PostsEdit({ post }: Props) {
                             onChange={(event) =>
                                 setData('content', event.target.value)
                             }
-                            className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                         />
                         <InputError message={errors.content} />
                     </div>

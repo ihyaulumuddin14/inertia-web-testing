@@ -1,14 +1,148 @@
-import { Head } from '@inertiajs/react';
+import { Head, useForm } from '@inertiajs/react';
+import InputError from '@/components/input-error';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
-export default function Dashboard() {
+type Post = {
+    id: number;
+    title: string;
+    content: string;
+    created_at: string;
+    user: {
+        id: number;
+        name: string;
+    };
+};
+
+type Props = {
+    posts: Post[];
+};
+
+type FormData = {
+    title: string;
+    content: string;
+};
+
+export default function Dashboard({ posts }: Props) {
+    const { data, setData, post, processing, errors, reset } =
+        useForm<FormData>({
+            title: '',
+            content: '',
+        });
+
+    const submit = (event: React.FormEvent) => {
+        event.preventDefault();
+        post('/posts', {
+            preserveScroll: true,
+            onSuccess: () => reset(),
+        });
+    };
+
+    const formatDate = (value: string) => {
+        const date = new Date(value);
+        return new Intl.DateTimeFormat('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+        }).format(date);
+    };
+
+    const previewContent = (content: string) => {
+        if (content.length <= 180) {
+            return content;
+        }
+
+        return `${content.slice(0, 180)}...`;
+    };
+
     return (
         <>
             <Head title="Dashboard" />
-            <div className="space-y-3">
-                <h1 className="text-2xl font-semibold">Dashboard</h1>
-                <p className="text-sm text-muted-foreground">
-                    You are signed in. This page will later host the post feed.
-                </p>
+            <div className="space-y-8">
+                <section className="space-y-4 rounded-xl border border-border bg-background p-6 shadow-sm">
+                    <div>
+                        <h1 className="text-2xl font-semibold">Dashboard</h1>
+                        <p className="text-sm text-muted-foreground">
+                            Share a quick update with your classmates.
+                        </p>
+                    </div>
+
+                    <form onSubmit={submit} className="space-y-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="title">Title</Label>
+                            <Input
+                                id="title"
+                                name="title"
+                                value={data.title}
+                                onChange={(event) =>
+                                    setData('title', event.target.value)
+                                }
+                            />
+                            <InputError message={errors.title} />
+                        </div>
+
+                        <div className="space-y-2">
+                            <Label htmlFor="content">Content</Label>
+                            <textarea
+                                id="content"
+                                name="content"
+                                rows={4}
+                                value={data.content}
+                                onChange={(event) =>
+                                    setData('content', event.target.value)
+                                }
+                                className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            />
+                            <InputError message={errors.content} />
+                        </div>
+
+                        <Button type="submit" disabled={processing}>
+                            {processing ? 'Posting...' : 'Post'}
+                        </Button>
+                    </form>
+                </section>
+
+                <section className="space-y-4">
+                    <div className="flex items-center justify-between">
+                        <h2 className="text-lg font-semibold">Latest posts</h2>
+                        <span className="text-xs text-muted-foreground">
+                            {posts.length} total
+                        </span>
+                    </div>
+
+                    {posts.length === 0 ? (
+                        <p className="rounded-lg border border-dashed border-border p-6 text-sm text-muted-foreground">
+                            No posts yet. Be the first to share something.
+                        </p>
+                    ) : (
+                        <div className="grid gap-4 md:grid-cols-2">
+                            {posts.map((postItem) => (
+                                <article
+                                    key={postItem.id}
+                                    className="flex h-full flex-col justify-between rounded-xl border border-border bg-background p-5 shadow-sm"
+                                >
+                                    <div className="space-y-3">
+                                        <div className="space-y-1">
+                                            <h3 className="text-lg font-semibold">
+                                                {postItem.title}
+                                            </h3>
+                                            <p className="text-xs text-muted-foreground">
+                                                {postItem.user.name} •{' '}
+                                                {formatDate(
+                                                    postItem.created_at,
+                                                )}
+                                            </p>
+                                        </div>
+                                        <p className="text-sm text-muted-foreground">
+                                            {previewContent(postItem.content)}
+                                        </p>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    )}
+                </section>
             </div>
         </>
     );
