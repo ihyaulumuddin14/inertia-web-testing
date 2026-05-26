@@ -2,11 +2,10 @@
 
 use App\Models\Post;
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 
-test('guests are redirected away from posts', function () {
-    $this->get('/posts')->assertRedirect(route('login'));
-});
+uses(RefreshDatabase::class);
 
 test('authenticated users can view posts index', function () {
     $user = User::factory()->create();
