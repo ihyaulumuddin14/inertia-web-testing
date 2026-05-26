@@ -60,7 +60,9 @@ export default function PostsShow({ post, can }: Props) {
                     {can.update && can.delete && (
                         <>
                             <Button asChild>
-                                <Link href={`/posts/${post.id}/edit`}>Edit</Link>
+                                <Link href={`/posts/${post.id}/edit`}>
+                                    Edit
+                                </Link>
                             </Button>
                             <Button
                                 type="button"
