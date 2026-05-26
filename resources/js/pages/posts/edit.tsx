@@ -62,6 +62,13 @@ export default function PostsEdit({ post }: Props) {
                     <Button type="submit" disabled={processing}>
                         Save changes
                     </Button>
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        onClick={() => window.history.back()}
+                    >
+                        Cancel
+                    </Button>
                 </form>
             </div>
         </>

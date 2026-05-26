@@ -2,6 +2,7 @@
 
 use App\Models\Post;
 use App\Models\User;
+use Inertia\Testing\AssertableInertia as Assert;
 
 test('guests are redirected away from posts', function () {
     $this->get('/posts')->assertRedirect(route('login'));
@@ -41,6 +42,31 @@ test('users can view a post', function () {
         ->get(route('posts.show', $post))
         ->assertOk()
         ->assertInertia(fn ($page) => $page->component('posts/show'));
+});
+
+test('post owners see edit and delete actions', function () {
+    $author = User::factory()->create();
+    $post = Post::factory()->for($author)->create();
+
+    $this->actingAs($author)
+        ->get(route('posts.show', $post))
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('posts/show')
+            ->where('can.update', true)
+            ->where('can.delete', true));
+});
+
+test('non-owners cannot edit or delete posts', function () {
+    $author = User::factory()->create();
+    $viewer = User::factory()->create();
+    $post = Post::factory()->for($author)->create();
+
+    $this->actingAs($viewer)
+        ->get(route('posts.show', $post))
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('posts/show')
+            ->where('can.update', false)
+            ->where('can.delete', false));
 });
 
 test('only the author can update a post', function () {

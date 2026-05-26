@@ -1,4 +1,4 @@
-import { Head, useForm } from '@inertiajs/react';
+import { Head, Link, useForm } from '@inertiajs/react';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -124,9 +124,12 @@ export default function Dashboard({ posts }: Props) {
                                 >
                                     <div className="space-y-3">
                                         <div className="space-y-1">
-                                            <h3 className="text-lg font-semibold">
+                                            <Link
+                                                href={`/posts/${postItem.id}`}
+                                                className="text-lg font-semibold hover:underline"
+                                            >
                                                 {postItem.title}
-                                            </h3>
+                                            </Link>
                                             <p className="text-xs text-muted-foreground">
                                                 {postItem.user.name} •{' '}
                                                 {formatDate(
@@ -137,6 +140,14 @@ export default function Dashboard({ posts }: Props) {
                                         <p className="text-sm text-muted-foreground">
                                             {previewContent(postItem.content)}
                                         </p>
+                                    </div>
+                                    <div className="pt-4">
+                                        <Link
+                                            href={`/posts/${postItem.id}`}
+                                            className="text-sm font-medium text-foreground hover:underline"
+                                        >
+                                            View details
+                                        </Link>
                                     </div>
                                 </article>
                             ))}

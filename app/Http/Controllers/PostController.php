@@ -17,8 +17,6 @@ class PostController extends Controller
      */
     public function index(Request $request): Response
     {
-        $this->authorize('viewAny', Post::class);
-
         $posts = Post::query()
             ->with('user:id,name')
             ->latest()
@@ -57,15 +55,13 @@ class PostController extends Controller
      */
     public function show(Request $request, Post $post): Response
     {
-        $this->authorize('view', $post);
-
         $post->load('user:id,name');
 
         return Inertia::render('posts/show', [
             'post' => $post,
             'can' => [
-                'update' => $request->user()->can('update', $post),
-                'delete' => $request->user()->can('delete', $post),
+                'update' => $request->user()?->can('update', $post) ?? false,
+                'delete' => $request->user()?->can('delete', $post) ?? false,
             ],
         ]);
     }
