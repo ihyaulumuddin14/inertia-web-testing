@@ -53,7 +53,7 @@ export default function PostsIndex({ posts }: Props) {
                             href="/login"
                             className="text-sm font-medium text-muted-foreground hover:text-foreground"
                         >
-                            Sign in to post
+                            Log in to post
                         </Link>
                     )}
                 </div>

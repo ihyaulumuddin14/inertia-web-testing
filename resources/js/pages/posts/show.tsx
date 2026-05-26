@@ -55,7 +55,7 @@ export default function PostsShow({ post, can }: Props) {
 
                 <div className="flex flex-wrap items-center gap-3">
                     <Button variant="ghost" asChild>
-                        <Link href="/posts">Back</Link>
+                        <Link href="/">Back</Link>
                     </Button>
                     {can.update && can.delete && (
                         <>

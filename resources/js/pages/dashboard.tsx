@@ -1,8 +1,9 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Form, Head, Link, useForm } from '@inertiajs/react';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { logout } from '@/routes';
 
 type Post = {
     id: number;
@@ -17,6 +18,12 @@ type Post = {
 
 type Props = {
     posts: Post[];
+    auth: {
+        user: {
+            id: number;
+            name: string;
+        } | null;
+    };
 };
 
 type FormData = {
@@ -24,7 +31,7 @@ type FormData = {
     content: string;
 };
 
-export default function Dashboard({ posts }: Props) {
+export default function Dashboard({ posts, auth }: Props) {
     const { data, setData, post, processing, errors, reset } =
         useForm<FormData>({
             title: '',
@@ -61,11 +68,21 @@ export default function Dashboard({ posts }: Props) {
             <Head title="Dashboard" />
             <div className="space-y-8">
                 <section className="space-y-4 rounded-xl border border-border bg-background p-6 shadow-sm">
-                    <div>
-                        <h1 className="text-2xl font-semibold">Dashboard</h1>
-                        <p className="text-sm text-muted-foreground">
-                            Share a quick update with your classmates.
-                        </p>
+                    <div className="flex items-center justify-between gap-4">
+                        <div>
+                            <h1 className="text-2xl font-semibold">
+                                Dashboard
+                            </h1>
+                            <p className="text-sm text-muted-foreground">
+                                Share a quick update with your classmates.
+                            </p>
+                        </div>
+
+                        {auth?.user && (
+                            <Form {...logout.form()}>
+                                <Button variant={"destructive"} type="submit">Log out</Button>
+                            </Form>
+                        )}
                     </div>
 
                     <form onSubmit={submit} className="space-y-4">

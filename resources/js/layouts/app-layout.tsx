@@ -1,5 +1,4 @@
-import { Form, Link, usePage } from '@inertiajs/react';
-import { logout } from '@/routes';
+import { Link, usePage } from '@inertiajs/react';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
     const { auth } = usePage().props;
@@ -20,12 +19,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                         <Link href="/" className="text-sm font-semibold">
                             Simple Social
                         </Link>
-                        <Link
-                            href="/posts"
-                            className="rounded-md px-2 py-1 text-sm text-muted-foreground hover:text-foreground"
-                        >
-                            Posts
-                        </Link>
                     </div>
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
                         {auth?.user && (
@@ -41,20 +34,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                                 </span>
                             </Link>
                         )}
-                        {auth?.user && (
-                            <Form {...logout.form()}>
-                                <button
-                                    type="submit"
-                                    className="rounded-md border border-border px-3 py-1 text-sm text-foreground hover:bg-muted"
-                                >
-                                    Log out
-                                </button>
-                            </Form>
-                        )}
                         {!auth?.user && (
                             <Link
                                 href="/login"
-                                className="rounded-md border border-border px-3 py-1 text-sm text-foreground hover:bg-muted"
+                                className="rounded-md px-3 py-1 text-sm text-primary-foreground bg-primary"
                             >
                                 Log in
                             </Link>

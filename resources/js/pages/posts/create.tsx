@@ -17,7 +17,7 @@ export default function PostsCreate() {
 
     const submit = (event: React.FormEvent) => {
         event.preventDefault();
-        post('/posts');
+        post('/dashboard');
     };
 
     return (
